@@ -175,9 +175,10 @@ class TicTacToe
         void draw() 
         {
             std::system("cls"); 
+            std::cout << "  1   2   3 " << std::endl; 
             for (int i = 0; i < 3; i++) 
             {
-                std::cout << " ";
+                std::cout << i + 1 << " ";
                 for (int j = 0; j < 3; j++) 
                 {
                     if (current_state.board[i][j] == 0) 
@@ -192,7 +193,7 @@ class TicTacToe
                 std::cout << std::endl;
                 if (i != 2)
                 {
-                    std::cout << "-----------" << std::endl; 
+                    std::cout << "  -----------" << std::endl; 
                 } 
             }
         }
@@ -276,26 +277,40 @@ class TicTacToe
         
         void play() 
         {   
-
+            std::string error_msg = "";
             do 
             {
                 draw(); 
+                std::cout << "Player - X" << std::endl; 
+                std::cout << "AI - O" << std::endl; 
+                std::cout << std::endl; 
+                if (!error_msg.empty()) 
+                {
+                    std::cout << "Error: " << error_msg << std::endl;
+                    error_msg = ""; 
+                }
                 int player_i, player_j; 
-                std::cout << "Enter Row: "; 
+                std::cout << "Enter Row(1-3): "; 
                 std::cin >> player_i; 
                 player_i--;
                 if (player_i < 0 || player_i > 2) 
                 {
-                    std::cout << "Invalid Row!" << std::endl; 
+                    error_msg = "Invalid Row! Must be between 1 and 3."; 
                     continue; 
                 }
-                std::cout << "Enter Column: "; 
+                std::cout << "Enter Column(1-3): "; 
                 std::cin >> player_j; 
                 player_j--;
                 if (player_j < 0 || player_j > 2) 
                 {
-                    std::cout << "Invalid Column!" << std::endl; 
+                    error_msg = "Invalid Column! Must be between 1 and 3.";  
                     continue; 
+                }
+
+                if (current_state.board[player_i][player_j] != 0)
+                {
+                    error_msg = "That space is already taken! Choose another.";
+                    continue;
                 }
 
                 place_move(player_i, player_j, 2); 
@@ -312,11 +327,11 @@ class TicTacToe
             
             int winner = current_state.check_winner(); 
 
-            if (winner == 1) 
+            if (winner == -1) 
             {
                 std::cout << "AI Win!" << std::endl; 
             }
-            else if (winner == 2) 
+            else if (winner == 1) 
             {
                 std::cout << "Player Win!" << std::endl; 
             }
@@ -334,6 +349,9 @@ int main(void)
     TicTacToe T;
     T.play(); 
 
-    std::cout << "Fine!" << std::endl;
+    std::cout << "Press Enter to exit..."; 
+    std::cin.ignore(); 
+    std::cin.get(); 
+    //std::cout << "Fine!" << std::endl;
     return 0;
 }
