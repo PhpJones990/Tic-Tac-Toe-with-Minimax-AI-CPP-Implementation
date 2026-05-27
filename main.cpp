@@ -198,7 +198,7 @@ class TicTacToe
             }
         }
         
-        int minimax(GameState s) 
+        int minimax(GameState s, int alpha = std::numeric_limits<int>::min(), int beta = std::numeric_limits<int>::max()) 
         {
             if (is_terminal(s)) return value(s); 
 
@@ -208,7 +208,9 @@ class TicTacToe
                 std::vector<GameState> possible_moves = action(s); 
                 for (auto& a : possible_moves) 
                 {
-                    value = std::max(value, minimax(result(s, a))); 
+                    value = std::max(value, minimax(result(s, a), alpha, beta)); 
+                    alpha = std::max(alpha, value); 
+                    if (value >= beta) break;
                 }
                 return value; 
             }
@@ -219,7 +221,9 @@ class TicTacToe
                 std::vector<GameState> possible_moves = action(s); 
                 for (auto& a : possible_moves) 
                 {
-                    value = std::min(value, minimax(result(s, a))); 
+                    value = std::min(value, minimax(result(s, a), alpha, beta)); 
+                    beta = std::min(beta, value); 
+                    if (value <= alpha) break;
                 }
                 return value; 
             }
